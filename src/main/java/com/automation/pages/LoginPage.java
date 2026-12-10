@@ -28,7 +28,9 @@ public class LoginPage {
         campo.sendKeys(nombreUsuario);
     }
     public void ingresarPassword(String contrasena){
-        WebElement campo = wait.until(ExpectedConditions.visibilityOfElementLocated(password)).sendKeys(contrasena);
+        WebElement campo = wait.until(ExpectedConditions.visibilityOfElementLocated(password));
+        campo.clear();
+        campo.sendKeys(contrasena);
     }
     public void presionarLogin() {
         wait.until(ExpectedConditions.elementToBeClickable(botonLogin)).click();
